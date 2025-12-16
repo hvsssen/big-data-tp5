@@ -1,23 +1,71 @@
-# TP5 : Lambda Architecture 
-## Project Overview
+# Lambda Architecture - Complaints Analysis System
 
-In this project, you will implement this architecture as illustrated in the following figure:
+## 🎯 Overview
 
-![Architecture image](https://github.com/user-attachments/assets/71aab409-33ac-4463-8bc1-4cc87c0759c5)
+A **100% Dockerized Lambda Architecture** implementation for real-time and batch processing of complaints data from 3 cities: London, New York, and Paris.
 
+## 📊 Data
 
-This application is running within a Docker network. To re-implement it, please follow the instructions in the following resources:
+- **Source**: 30,000 complaints from CSV files
+- **Cities**: London, New York, Paris
+- **Fields**: created_date, complaint_type, descriptor, city, borough
 
-- **TP4**: [Big Data TP4](https://mariemzaouali.github.io/2024-12-01-bigDataTp4/)
-- **TP5**: [Big Data TP5](https://mariemzaouali.github.io/2024-12-01-bigDataTp5/)
+## 🏗️ Architecture
 
-You can visualize the execution from the following video:
+```
+CSV Files → Kafka Producer → Kafka Topic → Spark Streaming
+                                               ├─► Speed Layer (Cassandra)
+                                               └─► Batch Layer (HDFS)
+                                                         ↓
+                                              Dashboard (WebSocket)
+                                                         ↓
+                                                  Web Browser
+```
 
-🎥 [Watch Video](https://drive.google.com/file/d/1LKc9k1nOu7oxK7Kgg8JLMzdktJvJDAE1/view?usp=sharing)
+See [ARCHITECTURE.txt](ARCHITECTURE.txt) for detailed component names.
 
+## 🚀 Quick Start
 
- The final rendering will be as follows:
- ![image](https://github.com/user-attachments/assets/890a68d8-1193-4fd6-b648-5cecfac04e1d)
+```bash
+# Start everything automatically
+.\start-all-docker.ps1
+```
+
+Then open: http://localhost:3000/complaints.html
+
+## 📦 Docker Services
+
+- **zookeeper-iot**: Coordination service
+- **kafka-iot**: Message broker
+- **cassandra-iot**: Speed layer database
+- **namenode**: HDFS name node
+- **datanode**: HDFS data node
+- **spark-master**: Spark processing
+- **spark-worker-1**: Spark worker
+- **kafka-producer**: CSV reader & producer
+- **dashboard**: Web dashboard with WebSocket
+
+## 📚 Documentation
+
+- [GUIDE_COMPLET_DOCKER.md](GUIDE_COMPLET_DOCKER.md) - Complete guide with detailed instructions
+- [ARCHITECTURE.txt](ARCHITECTURE.txt) - Architecture diagram with Docker names
+
+## 🔍 Key Features
+
+✅ 100% Dockerized (no localhost in containers)
+✅ Parallel Speed + Batch layers
+✅ Real-time dashboard with WebSocket
+✅ 10-second micro-batch processing
+✅ Complete data persistence (Cassandra + HDFS)
+
+## 🌐 Access Points
+
+| Service | URL |
+|---------|-----|
+| Dashboard | http://localhost:3000/complaints.html |
+| Spark UI | http://localhost:4040 |
+| Spark Master | http://localhost:8080 |
+| HDFS | http://localhost:9870 |
 
 
 
