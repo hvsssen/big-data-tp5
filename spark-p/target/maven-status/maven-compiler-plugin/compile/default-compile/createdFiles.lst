@@ -1,8 +1,0 @@
-tn/enit/tp4/entity/TypeStats.class
-tn/enit/tp4/processor/ComplaintStreamProcessor.class
-tn/enit/tp4/util/PropertyFileReader.class
-tn/enit/tp4/entity/EnvironmentalScore.class
-tn/enit/tp4/entity/ComplaintData.class
-tn/enit/tp4/util/ComplaintDataDeserializer.class
-tn/enit/tp4/entity/CityStats.class
-tn/enit/tp4/processor/ComplaintProcessorUtils.class
